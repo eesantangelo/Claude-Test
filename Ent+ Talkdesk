@@ -1,0 +1,306 @@
+import { useState } from "react";
+
+const talkdeskPillars = [
+  {
+    id: 1,
+    talkdesk_capability: "AI Agent Observability",
+    talkdesk_description: "Real-time intelligence into how AI agents behave in production — visibility into failures, trends, and live performance.",
+    slack_feature: "Salesforce-Connected Channels",
+    slack_feature_type: "salesforce",
+    slack_response: "Service Cloud & Agentforce case data surfaces directly in Slack channels. When an AI agent misfires or escalates, supervisors see the full Salesforce case context in the same thread — no tab-switching, no blind spots.",
+    slack_detail: "Salesforce-connected channels auto-post AI case outcomes, escalation signals, and queue health into supervisor channels in real time.",
+    icon: "👁"
+  },
+  {
+    id: 2,
+    talkdesk_capability: "AI Agent Evaluation",
+    talkdesk_description: "Tools to evaluate AI agent behavior changes before they create downstream risk — pre-deployment quality gates.",
+    slack_feature: "Slackbot + Workflow Builder",
+    slack_feature_type: "slackbot",
+    slack_response: "Slackbot delivers AI evaluation summaries directly to QA managers. Workflow Builder triggers structured approval flows before agent config changes go live — a human checkpoint baked into the channel workflow.",
+    slack_detail: "Custom Slackbot workflows can require a QA lead to approve AI agent parameter changes, creating an auditable, real-time governance loop.",
+    icon: "✅"
+  },
+  {
+    id: 3,
+    talkdesk_capability: "Unified Hybrid Workforce Dashboard",
+    talkdesk_description: "Side-by-side visibility into human and AI agent performance — same KPI lens for both.",
+    slack_feature: "Salesforce Data Cloud in Slack",
+    slack_feature_type: "salesforce",
+    slack_response: "Data Cloud pipes unified human + AI performance metrics into shared Slack channels. Team leads get a single feed — CSAT, resolution rates, AHT — for human agents and AI agents together, without logging into a separate dashboard.",
+    slack_detail: "Slack becomes the operational layer over Data Cloud, delivering the 'unified workforce' view Talkdesk is selling — inside the collaboration platform teams already live in.",
+    icon: "📊"
+  },
+  {
+    id: 4,
+    talkdesk_capability: "CX Insights — Interaction → Business Outcomes",
+    talkdesk_description: "Links conversational intelligence to business metrics — moves beyond static dashboards to show which interactions are moving the needle.",
+    slack_feature: "Slack + Salesforce Einstein / Agentforce",
+    slack_feature_type: "salesforce",
+    slack_response: "Agentforce surfaces Einstein analytics as conversational Slack messages. A supervisor can ask 'which interactions drove churn this week?' and get a natural-language summary pinged to their Slack — connecting CX signals to revenue impact in real time.",
+    slack_detail: "Salesforce's Einstein CX analytics delivered through Agentforce in Slack replaces the need for a separate 'CX Insights' layer in a point solution like Talkdesk.",
+    icon: "🔗"
+  },
+  {
+    id: 5,
+    talkdesk_capability: "Workforce Strategy & QA — Hybrid KPIs",
+    talkdesk_description: "New KPI frameworks that account for AI handling simple interactions + humans handling complex escalations — shifting AHT context.",
+    slack_feature: "Slackbot Alerts + Scheduled Reports",
+    slack_feature_type: "slackbot",
+    slack_response: "Slackbot delivers daily/weekly hybrid KPI digests automatically — AI containment rate, escalation volume, human agent complexity scores. Managers get the new-era metrics in Slack without needing to build custom dashboards in a standalone CCaaS product.",
+    slack_detail: "Scheduled Slackbot reports surface the same 'shift in KPI context' that Talkdesk is productizing — but delivered natively in the workflow, not in a separate operations center.",
+    icon: "📈"
+  },
+  {
+    id: 6,
+    talkdesk_capability: "AI Agent Lifecycle Management",
+    talkdesk_description: "Centralized interface to manage AI agents in live production — deploy, update, retire agent configs as business needs evolve.",
+    slack_feature: "Slack + Salesforce Flow / Agentforce Studio",
+    slack_feature_type: "salesforce",
+    slack_response: "Agentforce Studio manages the full AI agent lifecycle natively in Salesforce — and change notifications, deployment confirmations, and incident alerts route to Slack. The 'centralized interface' Talkdesk is selling is Salesforce + Slack, an integrated stack your org already owns.",
+    slack_detail: "Agentforce provides the build/deploy/retire controls; Slack is the real-time operational notification and approval layer on top.",
+    icon: "⚙️"
+  }
+];
+
+const featureColors = {
+  salesforce: {
+    bg: "bg-blue-950",
+    badge: "bg-blue-600",
+    border: "border-blue-500",
+    glow: "shadow-blue-500/20",
+    label: "Salesforce Integration"
+  },
+  slackbot: {
+    bg: "bg-purple-950",
+    badge: "bg-purple-600",
+    border: "border-purple-500",
+    glow: "shadow-purple-500/20",
+    label: "Slackbot"
+  }
+};
+
+export default function App() {
+  const [activeCard, setActiveCard] = useState(null);
+  const [filter, setFilter] = useState("all");
+
+  const filtered = filter === "all" ? talkdeskPillars : talkdeskPillars.filter(p => p.slack_feature_type === filter);
+
+  return (
+    <div style={{
+      fontFamily: "'Georgia', serif",
+      background: "#08090f",
+      minHeight: "100vh",
+      color: "#e8e4dc",
+      padding: "0"
+    }}>
+      {/* Header */}
+      <div style={{
+        background: "linear-gradient(135deg, #0a0f1e 0%, #0d1525 50%, #0a0f1e 100%)",
+        borderBottom: "1px solid #1e2d4a",
+        padding: "40px 48px 32px"
+      }}>
+        <div style={{ maxWidth: 960, margin: "0 auto" }}>
+          <div style={{ display: "flex", alignItems: "center", gap: 12, marginBottom: 8 }}>
+            <span style={{
+              background: "#e01e5a",
+              color: "white",
+              fontSize: 11,
+              fontFamily: "monospace",
+              letterSpacing: "0.12em",
+              padding: "3px 10px",
+              borderRadius: 2,
+              textTransform: "uppercase"
+            }}>Competitive Positioning</span>
+            <span style={{ color: "#4a6080", fontSize: 13, fontFamily: "monospace" }}>Enterprise+ · March 2026</span>
+          </div>
+          <h1 style={{
+            fontSize: "clamp(22px, 3.5vw, 34px)",
+            fontWeight: 400,
+            color: "#f0ece3",
+            margin: "0 0 10px",
+            lineHeight: 1.2,
+            letterSpacing: "-0.02em"
+          }}>
+            Talkdesk CXA Operations Center<br />
+            <span style={{ color: "#4a8fdd" }}>Already in Your Slack Stack</span>
+          </h1>
+          <p style={{ color: "#7a90a8", fontSize: 15, margin: 0, maxWidth: 620, lineHeight: 1.6 }}>
+            Talkdesk just announced a new "Operations Center" for managing hybrid human + AI workforces. 
+            Here's how <strong style={{ color: "#e8e4dc" }}>Slack Enterprise+ — via Salesforce connectivity and Slackbot</strong> — delivers every capability they're selling.
+          </p>
+        </div>
+      </div>
+
+      {/* Filter Bar */}
+      <div style={{
+        background: "#0c1018",
+        borderBottom: "1px solid #1a2030",
+        padding: "14px 48px"
+      }}>
+        <div style={{ maxWidth: 960, margin: "0 auto", display: "flex", gap: 8 }}>
+          {[
+            { key: "all", label: "All Capabilities" },
+            { key: "salesforce", label: "Salesforce Integration" },
+            { key: "slackbot", label: "Slackbot" }
+          ].map(f => (
+            <button
+              key={f.key}
+              onClick={() => setFilter(f.key)}
+              style={{
+                background: filter === f.key ? "#1e3a5f" : "transparent",
+                border: filter === f.key ? "1px solid #4a8fdd" : "1px solid #1e2d3a",
+                color: filter === f.key ? "#4a8fdd" : "#5a7090",
+                padding: "6px 16px",
+                borderRadius: 4,
+                cursor: "pointer",
+                fontSize: 13,
+                fontFamily: "monospace",
+                letterSpacing: "0.05em",
+                transition: "all 0.15s"
+              }}
+            >{f.label}</button>
+          ))}
+        </div>
+      </div>
+
+      {/* Cards */}
+      <div style={{ maxWidth: 960, margin: "0 auto", padding: "32px 48px 60px" }}>
+        <div style={{ display: "grid", gap: 16 }}>
+          {filtered.map(pillar => {
+            const colors = featureColors[pillar.slack_feature_type];
+            const isActive = activeCard === pillar.id;
+            return (
+              <div
+                key={pillar.id}
+                onClick={() => setActiveCard(isActive ? null : pillar.id)}
+                style={{
+                  background: isActive ? "#0e1520" : "#0b1018",
+                  border: isActive ? `1px solid ${pillar.slack_feature_type === "salesforce" ? "#2a4a7f" : "#3a2a6f"}` : "1px solid #161e2c",
+                  borderRadius: 8,
+                  padding: "0",
+                  cursor: "pointer",
+                  transition: "all 0.2s",
+                  overflow: "hidden",
+                  boxShadow: isActive ? `0 4px 24px ${colors.glow.replace("shadow-","").replace("/20","")}33` : "none"
+                }}
+              >
+                {/* Card Header */}
+                <div style={{ padding: "20px 24px", display: "flex", alignItems: "flex-start", gap: 16 }}>
+                  <div style={{
+                    fontSize: 22,
+                    width: 44,
+                    height: 44,
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "center",
+                    background: "#111820",
+                    borderRadius: 8,
+                    flexShrink: 0
+                  }}>{pillar.icon}</div>
+                  <div style={{ flex: 1, minWidth: 0 }}>
+                    <div style={{ display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap", marginBottom: 4 }}>
+                      <span style={{
+                        background: pillar.slack_feature_type === "salesforce" ? "#0a2040" : "#1a0a40",
+                        border: `1px solid ${pillar.slack_feature_type === "salesforce" ? "#1e4080" : "#3a1a70"}`,
+                        color: pillar.slack_feature_type === "salesforce" ? "#4a8fdd" : "#9a6fdd",
+                        fontSize: 10,
+                        fontFamily: "monospace",
+                        letterSpacing: "0.1em",
+                        padding: "2px 8px",
+                        borderRadius: 2,
+                        textTransform: "uppercase"
+                      }}>{colors.label}</span>
+                    </div>
+                    <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start" }}>
+                      <div>
+                        <p style={{ margin: "0 0 2px", fontSize: 10, color: "#3a5070", fontFamily: "monospace", letterSpacing: "0.08em", textTransform: "uppercase" }}>
+                          Talkdesk Claims:
+                        </p>
+                        <h3 style={{ margin: "0 0 6px", fontSize: 16, fontWeight: 600, color: "#c8c0b8", letterSpacing: "-0.01em" }}>
+                          {pillar.talkdesk_capability}
+                        </h3>
+                        <p style={{ margin: 0, fontSize: 13, color: "#4a6070", lineHeight: 1.5 }}>
+                          {pillar.talkdesk_description}
+                        </p>
+                      </div>
+                      <div style={{
+                        color: "#3a5070",
+                        fontSize: 18,
+                        marginLeft: 12,
+                        flexShrink: 0,
+                        transform: isActive ? "rotate(180deg)" : "rotate(0deg)",
+                        transition: "transform 0.2s"
+                      }}>▾</div>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Expanded Content */}
+                {isActive && (
+                  <div style={{
+                    borderTop: `1px solid ${pillar.slack_feature_type === "salesforce" ? "#1a3050" : "#2a1a50"}`,
+                    background: pillar.slack_feature_type === "salesforce" ? "#080f1a" : "#0d0818",
+                    padding: "20px 24px 20px 84px"
+                  }}>
+                    <div style={{ marginBottom: 12 }}>
+                      <p style={{ margin: "0 0 4px", fontSize: 10, color: pillar.slack_feature_type === "salesforce" ? "#2a6080" : "#5a2a80", fontFamily: "monospace", letterSpacing: "0.1em", textTransform: "uppercase" }}>
+                        Slack Enterprise+ Answer:
+                      </p>
+                      <p style={{ margin: "0 0 4px", fontSize: 14, fontWeight: 600, color: pillar.slack_feature_type === "salesforce" ? "#4a8fdd" : "#9a6fdd" }}>
+                        {pillar.slack_feature}
+                      </p>
+                      <p style={{ margin: 0, fontSize: 14, color: "#8a9aaa", lineHeight: 1.65 }}>
+                        {pillar.slack_response}
+                      </p>
+                    </div>
+                    <div style={{
+                      background: pillar.slack_feature_type === "salesforce" ? "#0a1525" : "#100a25",
+                      border: `1px solid ${pillar.slack_feature_type === "salesforce" ? "#1a3050" : "#2a1a50"}`,
+                      borderRadius: 6,
+                      padding: "12px 16px",
+                      marginTop: 12
+                    }}>
+                      <p style={{ margin: "0 0 4px", fontSize: 10, color: "#3a5060", fontFamily: "monospace", letterSpacing: "0.08em" }}>
+                        💡 TALK TRACK
+                      </p>
+                      <p style={{ margin: 0, fontSize: 13, color: "#6a8090", lineHeight: 1.55, fontStyle: "italic" }}>
+                        "{pillar.slack_detail}"
+                      </p>
+                    </div>
+                  </div>
+                )}
+              </div>
+            );
+          })}
+        </div>
+
+        {/* Footer Summary */}
+        <div style={{
+          marginTop: 32,
+          background: "#0a1020",
+          border: "1px solid #1a2a40",
+          borderRadius: 8,
+          padding: "24px 28px",
+          display: "grid",
+          gridTemplateColumns: "1fr 1fr",
+          gap: 20
+        }}>
+          <div>
+            <p style={{ margin: "0 0 6px", fontSize: 10, fontFamily: "monospace", letterSpacing: "0.1em", color: "#3a5070", textTransform: "uppercase" }}>The Positioning</p>
+            <p style={{ margin: 0, fontSize: 14, color: "#7a90a8", lineHeight: 1.6 }}>
+              Talkdesk is charging enterprise customers for a standalone "Operations Center" to manage hybrid human+AI workforces. 
+              <strong style={{ color: "#c8c0b8" }}> That visibility layer already exists</strong> for organizations on Slack Enterprise+ with Salesforce — it's just not packaged as a point product.
+            </p>
+          </div>
+          <div>
+            <p style={{ margin: "0 0 6px", fontSize: 10, fontFamily: "monospace", letterSpacing: "0.1em", color: "#3a5070", textTransform: "uppercase" }}>The Ask</p>
+            <p style={{ margin: 0, fontSize: 14, color: "#7a90a8", lineHeight: 1.6 }}>
+              Before your prospect buys a new CCaaS ops layer, ask: <strong style={{ color: "#4a8fdd" }}>do you already have Salesforce + Slack Enterprise+?</strong> If yes — Agentforce, Data Cloud, and Slackbot deliver this capability without a new vendor, new contract, or new interface.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
